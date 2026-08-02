@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body bg-paper-50 text-clinical-950 dark:bg-clinical-950 dark:text-paper-100 transition-colors duration-300;
+  }
+  ::selection { @apply bg-vital-500/30; }
+  *:focus-visible { outline: 2px solid #2BD9B9; outline-offset: 2px; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/70 dark:bg-clinical-900/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-glass;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-vital-500 text-clinical-950 font-semibold text-sm hover:bg-vital-400 active:scale-[0.98] transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-clinical-700/20 dark:border-white/15 text-clinical-800 dark:text-paper-100 font-medium text-sm hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98] transition-all duration-150;
+  }
+  .stat-value {
+    @apply font-mono text-2xl md:text-3xl font-semibold tracking-tight;
+  }
+  .section-label {
+    @apply text-[11px] font-mono uppercase tracking-[0.18em] text-clinical-500 dark:text-vital-400/80;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-clinical-600/30 rounded-full; }
+}
